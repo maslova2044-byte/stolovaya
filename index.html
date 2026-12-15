@@ -231,23 +231,6 @@
             color: #95a5a6;
             font-size: 0.8rem;
         }
-
-        .reset-btn {
-            display: block;
-            margin: 0 auto 20px;
-            background: #e74c3c;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            padding: 8px 20px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .reset-btn:hover {
-            background: #c0392b;
-        }
     </style>
 </head>
 <body>
@@ -264,8 +247,6 @@
     <div class="date-wrapper">
         <div class="date-info" id="todayDate"></div>
     </div>
-
-    <button class="reset-btn" onclick="resetDay()">🗑️ Очистить записи за выбранный день</button>
 
     <div class="classes-grid" id="classesGrid"></div>
 
@@ -393,16 +374,6 @@
             });
 
             CLASSES.forEach(className => renderClass(className));
-        }
-
-        // Сброс записей за выбранный день
-        function resetDay() {
-            if (!confirm(`Удалить все записи за ${selectedDate}? Это действие нельзя отменить.`)) return;
-
-            CLASSES.forEach(className => {
-                localStorage.removeItem(getStorageKey(className, selectedDate));
-            });
-            renderAll();
         }
 
         // Переключение на сегодня
