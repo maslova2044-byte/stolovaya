@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Электронная столовая</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .date-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .date-controls label {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+
+        .date-controls input[type="date"] {
+            padding: 8px 12px;
+            border: 1px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .date-controls input[type="date"]:focus {
+            border-color: #3498db;
+        }
+
+        .today-btn {
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .today-btn:hover {
+            background: #219653;
+        }
+
+        .date-info {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2980b9;
+            background: #fff;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        .date-wrapper {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .class-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .class-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .class-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            color: #2c3e50;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+            margin-bottom: 15px;
+        }
+
+        .date-header {
+            font-size: 0.85rem;
+            color: #2980b9;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            background: #eaf4fc;
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .students-list {
+            list-style: none;
+            margin-bottom: 15px;
+            min-height: 40px;
+            max-height: 180px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .students-list li {
+            background: #f8f9fa;
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 3px solid #3498db;
+        }
+
+        .students-list li .student-name {
+            flex-grow: 1;
+            word-break: break-word;
+        }
+
+        .students-list li .delete-btn {
+            background: transparent;
+            border: none;
+            color: #e74c3c;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0 5px;
+            line-height: 1;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .students-list li .delete-btn:hover {
+            opacity: 1;
+        }
+
+        .empty-message {
+            color: #bdc3c7;
+            font-style: italic;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .add-form {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .add-form input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .add-form input:focus {
+            border-color: #3498db;
+        }
+
+        .add-form button {
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: bold;
+        }
+
+        .add-form button:hover {
+            background: #2980b9;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            color: #95a5a6;
+            font-size: 0.8rem;
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 0 auto 20px;
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🍽️ Электронная столовая</h1>
+    <p class="subtitle">Выберите дату и запишитесь на питание</p>
+
+    <div class="date-controls">
+        <label for="datePicker">📅 Дата:</label>
+        <input type="date" id="datePicker">
+        <button class="today-btn" onclick="goToToday()">Сегодня</button>
+    </div>
+
+    <div class="date-wrapper">
+        <div class="date-info" id="todayDate"></div>
+    </div>
+
+    <button class="reset-btn" onclick="resetDay()">🗑️ Очистить записи за выбранный день</button>
+
+    <div class="classes-grid" id="classesGrid"></div>
+
+    <p class="footer-note">Данные сохраняются в вашем браузере. Для общей базы данных нужен сервер.</p>
+
+    <script>
+        // Классы
+        const CLASSES = ['5А', '5Б', '6А', '7А', '7Б', '8А', '8Б', '9А', '9Б', '10', '11'];
+
+        // Текущая выбранная дата (в формате YYYY-MM-DD)
+        let selectedDate = getTodayKey();
+
+        // Получаем сегодняшнюю дату в формате YYYY-MM-DD
+        function getTodayKey() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // Отображаем выбранную дату красиво
+        function displayDate() {
+            const date = new Date(selectedDate + 'T00:00:00');
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            let text = date.toLocaleDateString('ru-RU', options);
+            if (selectedDate === getTodayKey()) {
+                text += ' (сегодня)';
+            }
+            document.getElementById('todayDate').textContent = '📅 ' + text;
+        }
+
+        // Ключ для localStorage: meals_YYYY-MM-DD_Класс
+        function getStorageKey(className, dateKey) {
+            return `meals_${dateKey}_${className}`;
+        }
+
+        // Загрузка записей для класса на выбранную дату
+        function loadStudents(className) {
+            const key = getStorageKey(className, selectedDate);
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : [];
+        }
+
+        // Сохранение записей
+        function saveStudents(className, students) {
+            const key = getStorageKey(className, selectedDate);
+            localStorage.setItem(key, JSON.stringify(students));
+        }
+
+        // Добавление ученика
+        function addStudent(className) {
+            const input = document.getElementById(`input-${className}`);
+            const name = input.value.trim();
+            if (!name) {
+                alert('Введите фамилию и имя!');
+                return;
+            }
+
+            const students = loadStudents(className);
+            students.push(name);
+            saveStudents(className, students);
+            input.value = '';
+            renderClass(className);
+        }
+
+        // Удаление ученика
+        function removeStudent(className, index) {
+            const students = loadStudents(className);
+            students.splice(index, 1);
+            saveStudents(className, students);
+            renderClass(className);
+        }
+
+        // Отрисовка одного класса
+        function renderClass(className) {
+            const card = document.getElementById(`card-${className}`);
+            if (!card) return;
+
+            const students = loadStudents(className);
+            const list = card.querySelector('.students-list');
+            list.innerHTML = '';
+
+            if (students.length === 0) {
+                list.innerHTML = '<div class="empty-message">Пока никто не записался</div>';
+            } else {
+                students.forEach((name, index) => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <span class="student-name">${escapeHtml(name)}</span>
+                        <button class="delete-btn" title="Удалить" onclick="removeStudent('${className}', ${index})">×</button>
+                    `;
+                    list.appendChild(li);
+                });
+            }
+        }
+
+        // Защита от XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Отрисовка всех классов
+        function renderAll() {
+            const grid = document.getElementById('classesGrid');
+            grid.innerHTML = '';
+
+            CLASSES.forEach(className => {
+                const card = document.createElement('div');
+                card.className = 'class-card';
+                card.id = `card-${className}`;
+
+                card.innerHTML = `
+                    <div class="class-title">${className}</div>
+                    <div class="date-header">${selectedDate}</div>
+                    <div class="students-list"></div>
+                    <div class="add-form">
+                        <input type="text" id="input-${className}" placeholder="Фамилия Имя" maxlength="60">
+                        <button onclick="addStudent('${className}')">Записать</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            CLASSES.forEach(className => renderClass(className));
+        }
+
+        // Сброс записей за выбранный день
+        function resetDay() {
+            if (!confirm(`Удалить все записи за ${selectedDate}? Это действие нельзя отменить.`)) return;
+
+            CLASSES.forEach(className => {
+                localStorage.removeItem(getStorageKey(className, selectedDate));
+            });
+            renderAll();
+        }
+
+        // Переключение на сегодня
+        function goToToday() {
+            selectedDate = getTodayKey();
+            document.getElementById('datePicker').value = selectedDate;
+            displayDate();
+            renderAll();
+        }
+
+        // Обработчик изменения даты в календаре
+        document.getElementById('datePicker').addEventListener('change', function() {
+            if (!this.value) return;
+            selectedDate = this.value;
+            displayDate();
+            renderAll();
+        });
+
+        // Инициализация
+        document.getElementById('datePicker').value = selectedDate;
+        displayDate();
+        renderAll();
+
+        // Автоматическое обновление при смене дня (если выбрана сегодняшняя дата)
+        let currentDay = getTodayKey();
+        setInterval(() => {
+            const newDay = getTodayKey();
+            if (newDay !== currentDay) {
+                currentDay = newDay;
+                if (selectedDate === currentDay) {
+                    displayDate();
+                    renderAll();
+                }
+            }
+        }, 60000);
+    </script>
+</body>
+</html>
